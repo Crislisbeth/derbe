@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>XR Pro Interactivo</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Roboto:wght@300&display=swap"
+        rel="stylesheet">
+    <style>
+        body {
+            margin: 0;
+            overflow: hidden;
+            font-family: 'Roboto', sans-serif;
+            background: #000;
+        }
+
+        /* UI PANEL SUPERIOR */
+        #menuXR {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            display: flex;
+            gap: 15px;
+            z-index: 100;
+        }
+
+        button {
+            background: rgba(0, 10, 30, 0.6);
+            border: 1px solid #00ffff;
+            color: #00ffff;
+            padding: 10px 20px;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 12px;
+            letter-spacing: 2px;
+            cursor: pointer;
+            backdrop-filter: blur(5px);
+            transition: 0.3s;
+            text-transform: uppercase;
+            box-shadow: 0 0 10px rgba(0, 255, 255, 0.1);
+        }
+
+        button:hover {
+            background: rgba(0, 255, 255, 0.2);
+            box-shadow: 0 0 25px rgba(0, 255, 255, 0.6);
+        }
+
+        /* ALERTA CENTRAL */
+        #alerta-panel {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(50, 0, 0, 0.9);
+            border: 2px solid #ff3333;
+            color: #ffcccc;
+            padding: 40px;
+            text-align: center;
+            border-radius: 10px;
+            display: none;
+            box-shadow: 0 0 50px rgba(255, 0, 0, 0.5);
+            font-family: 'Orbitron', sans-serif;
+            animation: palpitar 2s infinite;
+            z-index: 100;
+        }
+
+        #alerta-panel h2 {
+            margin: 0 0 10px 0;
+            color: #ff0000;
+            text-shadow: 0 0 10px red;
+        }
+
+        @keyframes palpitar {
+            0% {
+                transform: translate(-50%, -50%) scale(1);
+                opacity: 0.9;
+            }
+
+            50% {
+                transform: translate(-50%, -50%) scale(1.05);
+                opacity: 1;
+            }
+
+            100% {
+                transform: translate(-50%, -50%) scale(1);
+                opacity: 0.9;
+            }
+        }
+
+        /* SUBTITULOS */
+        #subtitulo-panel {
+            position: absolute;
+            bottom: 50px;
+            width: 100%;
+            text-align: center;
+            color: #ffff00;
+            font-size: 18px;
+            text-shadow: 0 2px 4px black;
+            display: none;
+            font-family: 'Roboto', sans-serif;
+            background: rgba(0, 0, 0, 0.5);
+            padding: 10px 0;
+            z-index: 90;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="menuXR">
+        <button onclick="activarContraste()">👁️ Alto Contraste</button>
+        <button onclick="activarSubtitulos()">💬 Subtítulos</button>
+    </div>
+
+    <div id="alerta-panel">
+        <h2>⚠ ALERTA DE TOXICIDAD ⚠</h2>
+        <p>CONCENTRACIÓN DE RIESGO DETECTADA.</p>
+        <p style="font-size: 0.8em; color: #fff;">(Activado por presencia prolongada > 10s)</p>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/three@0.158/build/three.min.js"></script>
+
+    <script src="js/main.js"></script>
+    <script src="js/accessibility.js"></script>
+
+</body>
+
+</html>
